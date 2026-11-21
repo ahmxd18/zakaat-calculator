@@ -1,7 +1,7 @@
 /**
  * NisaabStandardToggle.tsx
  * Three-button card for selecting the Nisaab calculation standard.
- * Scholars differ: Hanafi uses silver, Shafi'i/Hanbali use gold, "lower" is most inclusive.
+ * School defaults live in constants/madhab.ts; these controls allow an explicit override.
  */
 import { Card } from "../ui/Card"
 import { RevealCard } from "../ui/Card"
@@ -41,6 +41,8 @@ export function NisaabStandardToggle({ value, onChange, labels }: NisaabStandard
           {OPTIONS.map(({ key, labelKey, descKey }) => (
             <button
               key={key}
+              type="button"
+              aria-pressed={value === key}
               onClick={() => onChange(key)}
               className={cn(
                 "rounded-xl border px-3 py-2.5 text-start transition-all duration-150",

@@ -11,6 +11,10 @@ export const en = {
   },
   
   nav: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    closePanel: "Close navigation",
+
     brand: "Zakaat",
     brandTagline: "Purify Your Wealth",
     links: {
@@ -57,7 +61,7 @@ export const en = {
     intro: {
       eyebrow: "The Third Pillar",
       heading: "What is Zakaat?",
-      body: "Zakaat (also spelled Zakat or Zakat) is the third pillar of Islam — an obligatory annual charity paid by every eligible Muslim whose wealth exceeds the Nisaab threshold. It purifies one's remaining wealth, nurtures gratitude, and redistributes resources to those most in need.",
+      body: "Zakaat (also spelled Zakat or Zakah) is the third pillar of Islam — an obligatory annual charity paid by every eligible Muslim whose wealth reaches the Nisaab threshold. It purifies one's remaining wealth, nurtures gratitude, and redistributes resources to those most in need.",
       cta: "Start Calculating",
     },
     zakaat: {
@@ -97,7 +101,7 @@ export const en = {
     },
     ctaBanner: {
       heading: "Ready to calculate your Zakaat?",
-      subheading: "It takes only a few minutes. Enter your assets, and we'll calculate exactly what you owe.",
+      subheading: "It takes only a few minutes. Enter your assets to get an estimate using your chosen calculation settings.",
     },
   },
   
@@ -105,9 +109,17 @@ export const en = {
     heading: "Calculate Your Zakaat",
     subheading: "Enter your assets below and we'll calculate your Zakaat obligation based on the current Nisaab threshold.",
     currencyLabel: "Currency",
-    currencyNote: "All values in selected currency",
+    currencyNote: "Enter money in the selected currency and metal weights in grams.",
     safety: {
-      externalChange: "Another tab changed the saved inputs. Your current inputs are retained. Reload to use saved data, or continue to save these inputs instead.",
+      draftWarning: "Your last edit was unfinished or invalid. The last valid amounts are shown. Check them before continuing.",
+      manualExpired: "Your confirmed prices have expired. Confirm current prices again or choose live prices.",
+      overrideActive: "Using your saved nisāb override:",
+      defaultActive: "Following the selected method’s default:",
+      resetNote: "Reset clears amounts, hawl details, manual prices and pending currency changes. Your currency, school and nisāb preference are kept.",
+      liveActive: "Calculation uses the current provider quote.",
+      exclusions: "Totals include only assets counted by the selected method. Personal-use jewellery is excluded outside Hanafi and Default; debts are not deducted in Shafi‘i. Income shares contribute 25% of their entered value. Enter each asset and liability once.",
+
+      externalChange: "Another tab changed saved inputs or the selected school. Review the school and current amounts before continuing, or reload to use the saved inputs.",
       invalidAmount: "Enter a non-negative number up to 1 trillion.",
       schoolDefault: "Follow school default",
       confirmCurrency: "Change currency and clear inputs",
@@ -116,7 +128,7 @@ export const en = {
       "restoreWarning": "Saved data could not be verified. Review the amounts and currency before continuing, or reset. Existing saved data will be preserved until you continue.",
       "saveWarning": "Your changes could not be saved in this browser. Keep this page open or record your inputs.",
       "acceptRestored": "Continue with reviewed inputs",
-      "manualNote": "If live prices are unavailable, enter verified current prices per gram in the selected currency. Confirmed prices expire after one hour.",
+      "manualNote": "Enter the current price per gram of pure gold (24k) and pure silver in the selected currency. Metal weights below must also be adjusted for purity. Confirmed prices last one hour. Editing the fields keeps your previous confirmed prices until you confirm the replacements.",
       "useManual": "Use these prices",
       "manualActive": "Using your manually confirmed prices, not a live quote.",
       "useLive": "Use live prices",
@@ -166,7 +178,7 @@ export const en = {
       },
       deductions: {
         label: "Liabilities & Deductions",
-        description: "Enter only debts and bills relevant to the selected school.",
+        description: "Enter eligible debts and bills once only. Do not include the same liability in both fields. Shafi’i calculations do not subtract these entries.",
         fields: {
           debtsOwed: "Eligible debts you owe",
           billsDue: "Bills Due Now",
@@ -179,16 +191,16 @@ export const en = {
     nisaabStandard: {
       label: "Nisaab Standard",
       note: "Scholars differ on which standard to apply. Consult your madhab.",
-      lower: "Lower (Conservative)",
-      lowerDesc: "Whichever of gold or silver is worth less — most inclusive",
+      lower: "Lower of the two thresholds",
+      lowerDesc: "Use whichever monetary threshold is lower.",
       gold: "Gold (85g)",
-      goldDesc: "Preferred by Shafi'i & Hanbali schools",
+      goldDesc: "Use the monetary value of 85 grams of pure gold.",
       silver: "Silver (595g)",
-      silverDesc: "Default Hanafi position — broader coverage",
+      silverDesc: "Use the monetary value of 595 grams of pure silver.",
     },
 
     schoolRules: {
-      default: "Default (No School) keeps the original calculation: lower gold/silver Nisāb, all entered jewellery included, debt deductions applied, trade real estate included, and no hawl history gate.",
+      default: "Default is a provisional estimate: lower gold/silver Nisāb, all entered jewellery included, debt deductions applied, trade real estate included, and hawl eligibility is not checked.",
       hanafi: "Hanafi: worn gold and silver count; eligible immediate debts are deducted; a mid-year Nisāb dip does not reset the hawl. The calculator uses the lower Nisāb by default.",
       maliki: "Maliki: worn personal-use jewellery is excluded; eligible debts are deducted; a Nisāb dip resets the hawl. The calculator uses the lower Nisāb by default.",
       shafii: "Shafi'i: worn personal-use jewellery is excluded; debt deductions are not applied; a Nisāb dip resets the hawl. Gold Nisāb is selected by default.",
@@ -218,6 +230,8 @@ export const en = {
     },
     
     summary: {
+      hawlMissing: "Enter your hawl start date to check whether Zakaat is due.",
+      provisionalDue: "Provisional estimate — hawl not checked",
       title: "Your Zakaat Summary",
       subtitle: "Calculated in real-time as you fill in the form",
       totalAssets: "Total Assets",
@@ -248,7 +262,7 @@ export const en = {
     subheading: "Answers to the most common questions about Zakaat — from eligibility to how to pay.",
     knowledgeBase: "Knowledge Base",
     stillHaveQuestion: "Still have a question?",
-    stillHaveQuestionText: "Our team and scholars are here to help. Reach out and we'll get back to you.",
+    stillHaveQuestionText: "For questions or corrections, contact the developer. Scholarly review is still pending.",
     contactUs: "Contact Us",
     
     items: [
@@ -396,6 +410,7 @@ export const en = {
   },
   
   donate: {
+    reviewPending: "Not yet verified",
     eyebrow: "Zakaat Eligible Charities",
     heading: "Give Your Zakaat",
     subheading: "Connect your Zakaat with trusted, transparent charities that reach those most in need.",
@@ -428,7 +443,7 @@ export const en = {
   references: {
     eyebrow: "Scholarly Sources",
     heading: "References & Sources",
-    subheading: "Every ruling and calculation in this tool is grounded in primary Islamic sources. We believe in full transparency.",
+    subheading: "Explore the sources collected for this project. The calculation methods and references are awaiting scholarly review.",
     
     categories: {
       quran: "Qur'an",

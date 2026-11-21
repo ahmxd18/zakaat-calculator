@@ -3,6 +3,7 @@
  * Shows live gold/silver per-gram prices fetched from GoldAPI.
  * Displays loading, live, fallback and error states.
  */
+import { fixedDecimal } from "../../utils/decimal"
 import { TrendingUp, RefreshCw, Loader2, AlertCircle } from "lucide-react"
 import { Card } from "../ui/Card"
 import { RevealCard } from "../ui/Card"
@@ -10,6 +11,7 @@ import type { PriceStatus } from "../../hooks/useMetalPrices"
 import type { MetalPrices } from "../../services/metalPrices"
 
 export interface LivePricesPanelProps {
+  locale?: string
   prices: MetalPrices | null
   status: PriceStatus
   lastUpdated: Date | null
@@ -29,6 +31,7 @@ export interface LivePricesPanelProps {
 }
 
 export function LivePricesPanel({
+  locale,
   prices,
   status,
   lastUpdated,
@@ -79,13 +82,13 @@ export function LivePricesPanel({
             <div className="flex-1 rounded-xl bg-cream-50 border border-cream-200 px-4 py-3">
               <p className="text-xs text-charcoal-400 mb-0.5">{labels.goldPerGram}</p>
               <p className="text-sm font-semibold text-charcoal-800">
-                {currencySymbol}{prices.goldPricePerGram.toFixed(2)}
+                {currencySymbol}{fixedDecimal(prices.goldPricePerGram)}
               </p>
             </div>
             <div className="flex-1 rounded-xl bg-cream-50 border border-cream-200 px-4 py-3">
               <p className="text-xs text-charcoal-400 mb-0.5">{labels.silverPerGram}</p>
               <p className="text-sm font-semibold text-charcoal-800">
-                {currencySymbol}{prices.silverPricePerGram.toFixed(2)}
+                {currencySymbol}{fixedDecimal(prices.silverPricePerGram)}
               </p>
             </div>
           </div>
@@ -94,7 +97,7 @@ export function LivePricesPanel({
         {/* Timestamp */}
         {lastUpdated && status === "live" && (
           <p className="text-[10px] text-charcoal-300">
-            {labels.lastUpdated}: {lastUpdated.toLocaleTimeString()}
+            {labels.lastUpdated}: {lastUpdated.toLocaleString(locale)}
           </p>
         )}
       </Card>

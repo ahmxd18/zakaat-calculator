@@ -26,3 +26,13 @@ export function toNumber(a: Decimal): number {
   if (!Number.isFinite(result) || Math.abs(result) > 1e14) throw new Error("Calculation exceeds the supported range.")
   return result
 }
+
+/** Decimal half-up display rounding; does not change eligibility or engine amounts. */
+export function fixedDecimal(value: number, places = 2): string {
+  const a = decimal(value)
+  const negative = a.n < 0n
+  const n = (negative ? -a.n : a.n) * 10n ** BigInt(places)
+  const rounded = (n * 2n + a.d) / (a.d * 2n)
+  const digits = rounded.toString().padStart(places + 1, "0")
+  return `${negative && rounded ? "-" : ""}${places ? digits.slice(0, -places) + "." + digits.slice(-places) : digits}`
+}

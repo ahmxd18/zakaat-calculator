@@ -1,10 +1,12 @@
+import { useCalculator } from '../src/hooks/useCalculator'
+import { Donate } from '../src/pages/Donate'
 import './dom-setup.cjs'
 import test, { afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { render, renderHook, fireEvent, screen, cleanup, act, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { MadhabProvider } from '../src/contexts/madhab'
-import { I18nProvider } from '../src/contexts/i18n'
+import { MadhabProvider, useMadhab } from '../src/contexts/madhab'
+import { I18nProvider, useTranslation } from '../src/contexts/i18n'
 import { Calculate } from '../src/pages/Calculate'
 import { useMetalPrices } from '../src/hooks/useMetalPrices'
 import { useGeoLocation } from '../src/hooks/useGeoLocation'
@@ -125,4 +127,53 @@ test('another tab changing financial data blocks silent overwrites',async()=>{
   assert.equal(JSON.parse(localStorage.getItem(SNAPSHOT_KEY)!).values.cash_on_hand,999)
   fireEvent.click(screen.getByRole('button',{name:'Continue with reviewed inputs'}))
   assert.equal(JSON.parse(localStorage.getItem(SNAPSHOT_KEY)!).values.cash_on_hand,60)
+})
+
+
+test('legacy currency review cannot reopen after migration is accepted',async()=>{
+ prepare();localStorage.removeItem(SNAPSHOT_KEY);localStorage.setItem('zakaat_calculator_data','{"cash_on_hand":100}')
+ render(<Calculate/>,{wrapper});await act(async()=>{})
+ fireEvent.click(screen.getByRole('button',{name:'Continue with reviewed inputs'}))
+ act(()=>window.dispatchEvent(new window.StorageEvent('storage',{key:SNAPSHOT_KEY,newValue:'{}',storageArea:localStorage})))
+ fireEvent.change(screen.getByRole('combobox',{name:'Currency'}),{target:{value:'INR'}})
+ assert.ok(screen.getByRole('button',{name:'Change currency and clear inputs'}))
+ assert.equal((screen.getByRole('combobox',{name:'Currency'}) as HTMLSelectElement).value,'GBP')
+})
+test('reset dismisses a pending currency request',async()=>{
+ prepare();const view=renderHook(()=>useCalculator(),{wrapper});await act(async()=>{})
+ act(()=>view.result.current.setPendingCurrency('INR'))
+ act(()=>view.result.current.handleReset())
+ assert.equal(view.result.current.pendingCurrency,null)
+})
+test('external school changes synchronize and block the financial scenario for review',async()=>{
+ prepare();const view=renderHook(()=>({calc:useCalculator(),school:useMadhab()}),{wrapper});await act(async()=>{})
+ act(()=>window.dispatchEvent(new window.StorageEvent('storage',{key:'zakaat_madhab',newValue:'shafii',storageArea:localStorage})))
+ assert.equal(view.result.current.school.madhab,'shafii')
+ assert.equal(view.result.current.calc.storageBlocked,true)
+})
+test('editing manual drafts retains confirmed prices and expiry never silently chooses live',async()=>{
+ prepare();globalThis.fetch=async()=>({ok:true,json:async()=>({currency:'GBP',prices:{goldPricePerGram:76,silverPricePerGram:.07},updatedAt:Date.now()})}) as Response
+ const view=renderHook(()=>useCalculator(),{wrapper});await act(async()=>{})
+ act(()=>view.result.current.setManualQuote({currency:'GBP',prices:{goldPricePerGram:100,silverPricePerGram:1},expiresAt:Date.now()+100}))
+ act(()=>view.result.current.setManualDraft({gold:'101',silver:'1'}))
+ assert.equal(view.result.current.manualPrices?.goldPricePerGram,100)
+ await waitFor(()=>assert.equal(view.result.current.manualPrices,null))
+ assert.equal(view.result.current.result,null)
+})
+test('invalid draft marker requires review after leaving and returning',async()=>{
+ prepare();const view=render(<Calculate/>,{wrapper});await act(async()=>{})
+ fireEvent.change(screen.getByLabelText('Cash on Hand'),{target:{value:'100'}})
+ fireEvent.change(screen.getByLabelText('Cash on Hand'),{target:{value:'-10'}})
+ view.unmount();render(<Calculate/>,{wrapper});await act(async()=>{})
+ assert.ok(screen.getByText(/Your last edit was unfinished/))
+ assert.ok(screen.getByText(/Calculation unavailable/))
+})
+test('Donate category identity survives a language switch',async()=>{
+ prepare()
+ function Controls(){const {setLanguage}=useTranslation();return <><button onClick={()=>setLanguage('ar')}>Arabic</button><Donate/></>}
+ render(<Controls/>,{wrapper});await act(async()=>{})
+ assert.ok(screen.getByText('Islamic Relief'))
+ await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Arabic'}))})
+ await waitFor(()=>assert.ok(screen.getByText('الكل')))
+ assert.ok(screen.getByText('Islamic Relief'))
 })

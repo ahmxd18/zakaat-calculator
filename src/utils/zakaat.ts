@@ -46,7 +46,7 @@ export interface ZakaatResult {
   zakaatDue: number;
   isBelowNisaab: boolean;
   deductionsApplied: number;
-  hawlStatus: "not-required" | "complete" | "incomplete" | "invalid" | "reset";
+  hawlStatus: "not-required" | "complete" | "incomplete" | "invalid" | "reset" | "missing";
 }
 
 import { GOLD_NISAB_GRAMS as GOLD_NISAAB_GRAMS, SILVER_NISAB_GRAMS as SILVER_NISAAB_GRAMS, ZAKAAT_RATE, MAX_INPUT } from "../../shared/prices.mjs"
@@ -128,8 +128,8 @@ function calendarDate(value: string): number | null {
   if (date.getUTCFullYear() !== Number(year) || date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) return null
   return date.getTime()
 }
-function getHawlDateStatus(startDate: string, now: Date, dueDate = ""): "complete" | "incomplete" | "invalid" {
-  if (!startDate) return "incomplete"
+function getHawlDateStatus(startDate: string, now: Date, dueDate = ""): "complete" | "incomplete" | "invalid" | "missing" {
+  if (!startDate) return "missing"
   const start = calendarDate(startDate)
   if (start === null) return "invalid"
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())

@@ -1,3 +1,4 @@
+import { fixedDecimal } from '../src/utils/decimal'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -152,4 +153,20 @@ test('seeded calculation invariants across school profiles', () => {
     else assert.ok(Math.abs(result.zakaatDue-result.netZakaatableWealth*0.025)<1e-8)
     if(!MADHAB_RULES[school].debtDeductionPermitted) assert.equal(result.netZakaatableWealth,cash)
   }
+})
+
+
+test('display rounding uses decimal half-up at a half cent',()=>{
+ assert.equal(fixedDecimal(1.005),'1.01')
+ assert.equal(fixedDecimal(2.675),'2.68')
+ assert.equal(fixedDecimal(0),'0.00')
+ assert.equal(fixedDecimal(123456.789),'123456.79')
+})
+test('missing and invalid hawl details do not render a zero financial conclusion',()=>{
+ for (const startDate of ['', 'invalid']) {
+  const result=calc({cash_on_hand:10000},'shafii',{startDate,fellBelowNisaab:false})
+  const html=renderToStaticMarkup(<ZakaatSummary result={result} formatCurrency={n=>`£${n.toFixed(2)}`} labels={en.calculate.summary} unavailable="Unavailable" estimate="Estimate" />)
+  assert.match(html,/—/)
+  assert.doesNotMatch(html.match(/aria-atomic="true"[^>]*>(.*?)<\/div>/)?.[1] ?? "", /£0\.00/)
+ }
 })

@@ -7,11 +7,14 @@ import { RevealCard } from "../ui/Card"
 import type { ZakaatResult } from "../../utils/zakaat"
 
 export interface ZakaatSummaryProps {
+  sourceDetails?: React.ReactNode
   result: ZakaatResult | null
   unavailable: string
   estimate: string
   formatCurrency: (amount: number) => string
   labels: {
+    provisionalDue: string
+    hawlMissing: string
     title: string
     subtitle: string
     totalAssets: string
@@ -32,8 +35,9 @@ export interface ZakaatSummaryProps {
   }
 }
 
-export function ZakaatSummary({ result, formatCurrency, labels, unavailable, estimate }: ZakaatSummaryProps) {
+export function ZakaatSummary({ sourceDetails, result, formatCurrency, labels, unavailable, estimate }: ZakaatSummaryProps) {
   if (!result) return <Card padding="lg"><p role="status">{unavailable}</p></Card>
+  const eligibilityUnknown = result.hawlStatus === "missing" || result.hawlStatus === "invalid"
   const rows = [
     { label: labels.totalAssets,      value: formatCurrency(result.totalAssets) },
     { label: labels.totalDeductions, value: formatCurrency(result.deductionsApplied) },
@@ -49,7 +53,7 @@ export function ZakaatSummary({ result, formatCurrency, labels, unavailable, est
               ? labels.hawlReset
               : result.hawlStatus === "invalid"
                 ? labels.hawlInvalid
-                : labels.hawlIncomplete,
+                : result.hawlStatus === "missing" ? labels.hawlMissing : labels.hawlIncomplete,
         }]),
   ]
 
@@ -73,7 +77,7 @@ export function ZakaatSummary({ result, formatCurrency, labels, unavailable, est
               className="flex items-center justify-between py-2 border-b border-cream-100"
             >
               <span className="text-sm text-charcoal-500">{row.label}</span>
-              <span className="text-sm font-medium text-charcoal-700">{row.value}</span>
+              <bdi className="text-sm font-medium text-charcoal-700">{row.value}</bdi>
             </div>
           ))}
         </div>
@@ -84,29 +88,28 @@ export function ZakaatSummary({ result, formatCurrency, labels, unavailable, est
         )}
 
         {/* Zakaat due highlight */}
-        <div className="rounded-2xl bg-sage-600 px-5 py-5 text-center space-y-1">
+        <div role="status" aria-live="polite" aria-atomic="true" className="rounded-2xl bg-sage-600 px-5 py-5 text-center space-y-1">
           <p className="text-xs text-sage-200 uppercase tracking-widest font-medium">
-            {labels.zakaatDue}
+            {result.hawlStatus === "not-required" ? labels.provisionalDue : labels.zakaatDue}
           </p>
           <p
             className="text-4xl font-light text-cream-50"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            {formatCurrency(result.zakaatDue)}
+            {eligibilityUnknown ? "—" : formatCurrency(result.zakaatDue)}
           </p>
           <p className="text-xs text-sage-300">
-            {result.isBelowNisaab
+            {result.hawlStatus === "missing" ? labels.hawlMissing : result.hawlStatus === "invalid" ? labels.hawlInvalid : result.isBelowNisaab
               ? labels.belowNisaab
               : result.hawlStatus === "incomplete"
                 ? labels.hawlIncomplete
                 : result.hawlStatus === "reset"
                   ? labels.hawlReset
-                  : result.hawlStatus === "invalid"
-                    ? labels.hawlInvalid
-                    : labels.zakaatRate}
+                  : labels.zakaatRate}
           </p>
         </div>
 
+        {sourceDetails}
         <p className="text-xs text-charcoal-600">{estimate}</p>
 
         <p className="text-[10px] text-charcoal-400 leading-relaxed text-center">

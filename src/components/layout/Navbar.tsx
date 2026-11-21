@@ -6,7 +6,7 @@
  * - Scrolled state: adds backdrop blur + border
  * - RTL-compatible directional classes
  */
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Languages, ChevronDown, BookOpen } from "lucide-react";
@@ -27,6 +27,31 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [madhabOpen, setMadhabOpen] = useState(false);
+  const schoolButton = useRef<HTMLButtonElement>(null)
+  const languageButton = useRef<HTMLButtonElement>(null)
+  const mobileButton = useRef<HTMLButtonElement>(null)
+  const schoolPanel = useRef<HTMLDivElement>(null)
+  const languagePanel = useRef<HTMLDivElement>(null)
+  const mobilePanel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const panel = isOpen ? mobilePanel.current : madhabOpen ? schoolPanel.current : langOpen ? languagePanel.current : null
+    const trigger = isOpen ? mobileButton.current : madhabOpen ? schoolButton.current : languageButton.current
+    if (!panel) return
+    const controls = () => Array.from(panel.querySelectorAll<HTMLElement>('button, a[href], select, input, [tabindex="0"]'))
+    controls()[0]?.focus()
+    const keys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault(); setIsOpen(false); setLangOpen(false); setMadhabOpen(false)
+      }
+      if (event.key === "Tab") {
+        const items = controls(), first = items[0], last = items[items.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
+      }
+    }
+    document.addEventListener("keydown", keys)
+    return () => { document.removeEventListener("keydown", keys); trigger?.focus() }
+  }, [isOpen, madhabOpen, langOpen])
   const location = useLocation();
   const { translations: t, language, setLanguage, direction } = useTranslation();
   const { madhab, setMadhab } = useMadhab();
@@ -139,7 +164,10 @@ export function Navbar() {
                 <button
                   onClick={() => { setMadhabOpen(!madhabOpen); setLangOpen(false); }}
                   className="flex items-center gap-1 px-2 py-2 text-sm font-medium text-charcoal-600 hover:bg-sage-50 rounded-lg transition-colors sm:gap-1.5 sm:px-3"
-                  aria-label={t.nav.schoolLabel}
+                  ref={schoolButton}
+                  aria-expanded={madhabOpen}
+                  aria-controls="school-options"
+                  aria-label={`${t.nav.schoolLabel}: ${t.nav.schoolNames[madhab]}`}
                 >
                   <BookOpen className="h-4 w-4" />
                   <span className="hidden 2xl:inline">
@@ -157,11 +185,13 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.15 }}
+                        id="school-options" ref={schoolPanel}
                         className="absolute top-full mt-2 end-0 z-50 w-64 rounded-xl bg-white border border-cream-200 shadow-lg py-1"
                       >
                         {MADHABS.map(m => (
                           <button
                             key={m.code}
+                            aria-pressed={madhab === m.code}
                             onClick={() => { setMadhab(m.code); setMadhabOpen(false); }}
                             className={cn(
                               "w-full text-start px-4 py-2.5 transition-colors",
@@ -182,9 +212,12 @@ export function Navbar() {
               {/* Language dropdown */}
               <div className="relative">
                 <button
-                  onClick={() => setLangOpen(!langOpen)}
+                  onClick={() => { setLangOpen(!langOpen); setMadhabOpen(false) }}
                   className="flex items-center gap-1 px-2 py-2 text-sm font-medium text-charcoal-600 hover:bg-sage-50 rounded-lg transition-colors sm:gap-1.5 sm:px-3"
-                  aria-label={t.nav.languageLabel}
+                  ref={languageButton}
+                  aria-expanded={langOpen}
+                  aria-controls="language-options"
+                  aria-label={`${t.nav.languageLabel}: ${LANGUAGES.find(l => l.code === language)?.label}`}
                 >
                   <Languages className="h-4 w-4" />
                   <span className="hidden 2xl:inline">{LANGUAGES.find(l => l.code === language)?.label}</span>
@@ -200,11 +233,13 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.15 }}
+                        id="language-options" ref={languagePanel}
                         className="absolute top-full mt-2 end-0 z-50 w-48 rounded-xl bg-white border border-cream-200 shadow-lg py-1"
                       >
                         {LANGUAGES.map(lang => (
                           <button
                             key={lang.code}
+                            aria-pressed={language === lang.code}
                             onClick={() => {
                               setLanguage(lang.code);
                               setLangOpen(false);
@@ -236,7 +271,9 @@ export function Navbar() {
             <motion.button
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsOpen(prev => !prev)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              ref={mobileButton}
+              aria-controls="mobile-navigation"
+              aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={isOpen}
               className={cn(
                 "xl:hidden flex items-center justify-center",
@@ -292,6 +329,7 @@ export function Navbar() {
             {/* Slide-in panel */}
             <motion.div
               key="mobile-menu"
+              id="mobile-navigation" ref={mobilePanel} role="dialog" aria-modal="true" aria-label={t.nav.openMenu}
               initial={{ x: direction === 'rtl' ? '-100%' : '100%' }}
               animate={{ x: 0 }}
               exit={{ x: direction === 'rtl' ? '-100%' : '100%' }}
@@ -311,6 +349,7 @@ export function Navbar() {
                 >
                   {t.nav.brand}
                 </span>
+                <button type="button" aria-label={t.nav.closePanel} onClick={() => setIsOpen(false)}><X aria-hidden="true" /></button>
               </div>
 
               {/* Nav links */}

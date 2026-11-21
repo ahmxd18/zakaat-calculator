@@ -1,0 +1,69 @@
+ZAKAAT CALCULATOR — SCHOLARLY QUESTIONS, VERIFICATION AND APPROVAL
+
+Status: OPEN. No item below should be treated as approved until a qualified reviewer records a decision and its scope. The software checks show what the calculator does; they do not verify that a calculation reflects a school’s rulings.
+
+HOW TO REVIEW
+Use this file alongside docs/jurisprudence/README.md and the five worksheets in docs/jurisprudence/. Record the school, exact edition/chapter/page or ruling link, the cases covered, exceptions, and expected numerical results. If opinion differs within a school, please identify which position the website should present and how to label it. Mark each question as APPROVED / APPROVED WITH CHANGES / NEEDS MORE EVIDENCE / OUT OF SCOPE. An approval for one question does not extend to the entire site.
+
+[OPEN Q01] NISAB AND COMBINING ASSETS
+Current: one threshold for combined eligible net wealth, using 85 g gold, 595 g silver, or whichever has the lower monetary value. Default, Hanafi, Maliki and Hanbali select the lower threshold in the app; Shafi‘i selects gold. Users may override either choice.
+Verify the weights and conversion conventions; which threshold applies to cash, gold only, silver only, mixed metals, cash plus metals, and trade assets; what may be combined; and how equality with the threshold is treated. Is “lower of the two” suitable for each profile? Should users be able to override it, and with what labels or constraints?
+
+[OPEN Q02] HAWL START, DIPS AND COMPLETE LOSS
+Current: the four named profiles check hawl. Hanafi ignores the dip checkbox; Maliki, Shafi‘i and Hanbali use it to block eligibility after a dip once the entered period would otherwise be complete. The form cannot distinguish a brief dip, complete loss of wealth, or acquisition of new assets during the year.
+Give examples for a temporary dip, total loss and reacquisition, midyear salary or new assets, and where different asset classes or trade inventory need their own dates. For each, provide the correct start date and whether an annual obligation is established. Clarify ownership and whether the calculator should ask more than one question.
+
+[OPEN Q03] HAWL CALENDAR, ANNIVERSARY AND BACK YEARS
+Current: the calculator approximates the period as 354 days unless the user enters an anniversary in Gregorian date form. The manual date must follow the start date; software cannot verify that it is the correct lunar anniversary. An old date does not calculate multiple missed years.
+Which Hijri calendar or local convention should be used? How should 354/355 day years, local date boundaries, manual anniversaries and uncertainty be handled? Should prior years or prior payments remain outside scope? Verify the FAQ about advance payment for each school, including conditions and exceptions.
+
+[OPEN Q04] DEFAULT / NO SCHOOL
+Current: includes personal-use jewellery, deducts entered eligible liabilities, uses the lower threshold unless overridden, includes trade property, and provides a provisional estimate without checking hawl. This is an app profile, not a fifth school or a statement of consensus.
+Keep it as a clearly limited estimate, require an eligibility confirmation, rename it, replace it with a named reviewed method, or remove it? What should the initial choice be for someone unsure of their school? Approve user-facing wording and expected results.
+
+[OPEN Q05] PERSONAL-USE JEWELLERY AND VALUATION
+Current: Default and Hanafi include worn gold/silver; Maliki, Shafi‘i and Hanbali exclude the personal-use fields. Stored metal is included. The app values fine-metal grams at prices for pure gold and silver.
+Define how to classify lawful use, regular wear, excess quantities, stored or inherited pieces, gifts, items kept for resale, stone weight and metal purity. Verify the appropriate price basis (spot, local rate, retail, or another basis), whether charges are excluded, and how gold and silver alloys should be converted.
+
+[OPEN Q06] DEBTS AND BILLS
+Current: the whole eligible amount typed by the user is subtracted in Default/Hanafi/Maliki/Hanbali; Shafi‘i subtracts none. Net wealth is floored at zero. Entries are not automatically assessed for eligibility.
+Which debts can be subtracted by school and asset type? Cover immediate/deferred payments, instalments, secured debt, unpaid bills and amounts already included elsewhere. Can non-zakatable assets cover liabilities first? Give examples of allowed and disallowed amounts.
+
+[OPEN Q07] ASSETS AND INVESTMENT INTENT
+Current: trading shares use entered market value; income shares use 25% of entered market value; crypto, accessible pension, recoverable receivables, inventory and trade property use the entered value. Trade property is included in all profiles.
+Verify the income-share estimate, when company zakatable assets or another measure should take precedence, and how dividends, funds, changing intent and overlap should be handled. Clarify locked or employer-controlled pensions, disputed/recovered debts, crypto types, inventory valuation, land held for resale versus rent/personal use, and differences by school.
+
+[OPEN Q08] RATE, PAYMENT ROUNDING AND DISPLAY
+Current: for a qualifying scenario the engine uses 2.5% of all included net wealth; the interface rounds displayed amounts to two decimals using decimal half-up (e.g. 1.005 displays as 1.01). Rounding does not affect comparison with nisab.
+Verify the rate and base for the supported assets and calendar basis. Is display rounding suitable for payment guidance? Should amounts below the smallest payable unit be shown differently, or rounded up for payment? Provide examples at, just below, and just above nisab.
+
+[OPEN Q09] WHO AND WHAT IS IN SCOPE
+Verify how age, capacity, beneficial or joint ownership, access and possession affect eligibility. State the scope of this wealth calculator and when users should ask for personal guidance. Agricultural produce, livestock, mined wealth and fitr are outside the current calculator. For a future Zakaat al-Fitr module, separately review who pays, on whose behalf, timing, staple/measure, cash equivalence and recipients.
+
+[OPEN Q10] SOURCES, INTERPRETATION, LANGUAGE AND WEBSITE CLAIMS
+Verify Qur’an passages, Hadith attribution, numbering and classification, translations, explanatory meanings, and Fiqh citations separately from interface grammar. Identify the exact source for each executable rule. Mark the English, Arabic, Urdu and Roman Urdu wording reviewed, including nisab, hawl, missing information, and provisional versus payable outcomes. Review Home and FAQ claims, including advance payment. Explain what (if anything) may publicly be described as verified. Religious eligibility of donations should be assessed separately from operational verification of institutions, payee details and transfer channels.
+
+REPRODUCIBLE SCENARIOS — USE HYPOTHETICAL VALUES, NOT REAL FINANCIAL DETAILS
+A. Cash only: INR 75,000; gold INR 10,000/g and silver INR 100/g. With a valid completed hawl the app’s gold threshold is INR 850,000; silver and lower are INR 59,500. It currently produces INR 0 under the Shafi‘i default and INR 1,875 under the other defaults. Check eligibility and approved thresholds.
+B. Gold only: 20 g fine gold; use A’s assumed prices. The current aggregate algorithm can qualify below 85 g on the lower threshold. Should it? Repeat with silver only, cash plus gold, and both metals.
+C. Hawl: an above-threshold amount with (1) missing start, (2) confirmed anniversary tomorrow, (3) confirmed anniversary today, (4) a brief dip, and (5) complete loss and reacquisition. Give the expected result, date and wording for each school. No calculation should claim missing information proves no obligation.
+D. Use the fuller shared example in the school worksheets to check jewellery, shares, debt and property. Re-run it with the same currency, price source, prices, assessment date and all inputs. Record expected included assets, deductions, net wealth, threshold, hawl and payable amount.
+
+COPY THIS DECISION RECORD FOR EACH QUESTION OR TEST CASE
+Question / scenario ID:
+Reviewer name and qualifications:
+School / position / limitations:
+Date and preview URL or commit:
+Status (approved / approved with changes / needs evidence / out of scope):
+Exact source and cited passage location:
+Expected calculation and rationale:
+Exceptions or required UI wording:
+Translation locale and passage (if applicable):
+Follow-up required and who checks the revision:
+
+PUBLIC APPROVAL RECORD — COMPLETE SEPARATELY
+May the reviewer’s name, title and affiliation be published? (yes / no / pending):
+Exact statement the reviewer approves for publication:
+Specific rules, references, translations and version covered:
+Items excluded, conditions, or changes requiring re-review:
+Reviewer’s confirmation and date:

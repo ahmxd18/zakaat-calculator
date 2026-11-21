@@ -12,6 +12,10 @@ export const urRm: Translations = {
   },
   
   nav: {
+    openMenu: "Menu kholein",
+    closeMenu: "Menu band karein",
+    closePanel: "Raston ka menu band karein",
+
     brand: "Zakaat",
     brandTagline: "Apni Daulat Ko Paak Karein",
     links: {
@@ -106,9 +110,17 @@ export const urRm: Translations = {
     heading: "Apna Zakaat Hisaab Karein",
     subheading: "Neeche apne maal daalein aur hum aapki zakaat ki zimmedari maujuda nisaab ke mutabiq hisaab kar denge.",
     currencyLabel: "Currency",
-    currencyNote: "Tamaam qeemtein muntakhib currency mein",
+    currencyNote: "Raqam chuni hui currency mein aur dhaat ka wazan gram mein dein.",
     safety: {
-      externalChange: "Doosre tab ne saved inputs badle hain. Current inputs yahan barqarar hain. Saved data ke liye reload karein, ya in inputs ko save karne ke liye jaari rakhein.",
+      draftWarning: "Aap ki pichhli tabdeeli na-mukammal ya ghalat thi. Aakhri durust raqam dikhayi ja rahi hain. Jaari rakhne se pehle inhein dekh lein.",
+      manualExpired: "Aap ki tasdeeq ki hui qeematon ki muddat khatam ho gayi hai. Taaza qeematein dobara tasdeeq karein ya live qeematein chunein.",
+      overrideActive: "Aap ka pehle chuna hua nisaab istemal ho raha hai:",
+      defaultActive: "Chune hue tareeqe ka tay shuda nisaab istemal ho raha hai:",
+      resetNote: "Reset se raqam, hawl ki maloomat, khud darj ki hui qeematein aur currency badalne ki darkhwast mit jaati hai. Currency, madhab aur nisaab ka intikhab barqarar rehta hai.",
+      liveActive: "Hisaab mein faraham karne wale ki taaza qeematein istemal ho rahi hain.",
+      exclusions: "Kul raqam mein sirf chune hue tareeqe ke mutabiq shamil maal gina jata hai. Hanafi aur Default ke ilawa zaati istemal ke zevar shamil nahin; Shafii mein qarz minus nahin hote. Aamdani wale shares ki darj qeemat ka 25% gina jata hai. Har maal aur qarz sirf ek baar darj karein.",
+
+      externalChange: "Doosre tab mein mehfooz raqam ya madhab ka intikhab badla hai. Jaari rakhne se pehle madhab aur maujooda raqam dekh lein, ya mehfooz raqam ke liye safha dobara kholein.",
       invalidAmount: "Zero ya musbat raqam dein, zyada se zyada ek trillion.",
       schoolDefault: "Maslak ka default istemal karein",
       confirmCurrency: "Currency badlein aur inputs saaf karein",
@@ -117,7 +129,7 @@ export const urRm: Translations = {
       "restoreWarning": "Saved data verify nahin hua. Raqam aur currency check karein ya reset karein. Jaari rakhne tak purana data mehfooz rahega.",
       "saveWarning": "Tabdeeliyan save nahin huin. Page khula rakhein ya inputs likh lein.",
       "acceptRestored": "Review kiye inputs se jaari rakhein",
-      "manualNote": "Live prices na milein to selected currency mein per gram verified current prices dein. Yeh ek ghante baad expire hongi.",
+      "manualNote": "Chuni hui currency mein khalis sone (24 karat) aur khalis chaandi ki taaza fi gram qeemat dein. Neeche wazan bhi khalis dhaat ke mutabiq dein. Tasdeeq shuda qeematein ek ghante tak rahengi. Nayi qeematon ki tasdeeq tak pehli qeematein istemal hoti rahengi.",
       "useManual": "Yeh prices istemal karein",
       "manualActive": "Aap ki manually confirmed prices istemal ho rahi hain, live quote nahin.",
       "useLive": "Live prices istemal karein",
@@ -133,7 +145,7 @@ export const urRm: Translations = {
         fields: {
           cashOnHand: "Haath Mein Naqdi",
           bankSavings: "Bank Bachat",
-          foreignCash: "Baharla Currency (tabdeel shuda)",
+          foreignCash: "Ghair mulki currency (chuni hui currency mein tabdeel shuda)",
         },
       },
       goldSilver: {
@@ -180,12 +192,12 @@ export const urRm: Translations = {
     nisaabStandard: {
       label: "Nisaab Ka Mayar",
       note: "Ulamaa is mayar ke baare mein ikhtilaf rakhte hain. Apne madhab se mashwara karein.",
-      lower: "Kam (Hifazati)",
-      lowerDesc: "Sone ya chaandi mein se jo bhi kam qeemat ho — sabse zyada shamil",
+      lower: "Dono nisaabon mein se kam",
+      lowerDesc: "Sone aur chaandi ke nisaab mein se kam raqam istemal karein.",
       gold: "Sona (85g)",
-      goldDesc: "Shafi'i aur Hanbali madhab ki tarjeeh",
+      goldDesc: "85 gram khalis sone ki qeemat istemal karein.",
       silver: "Chaandi (595g)",
-      silverDesc: "Hanafi ka bunyadi mauqif — zyada wasee dayra",
+      silverDesc: "595 gram khalis chaandi ki qeemat istemal karein.",
     },
 
     schoolRules: {
@@ -207,11 +219,11 @@ export const urRm: Translations = {
     },
     
     prices: {
-      liveLabel: "Nisaab Ki Zinda Qeemtein",
+      liveLabel: "Sone Aur Chaandi Ki Taaza Qeematein",
       liveNote: "Prices ek ghante baad expire hoti hain; unavailable prices istemal nahin hotin.",
-      goldPerGram: "Sona fی gram",
-      silverPerGram: "Chaandi fی gram",
-      loading: "Zinda qeemtein la raha hai…",
+      goldPerGram: "Sona — fi gram",
+      silverPerGram: "Chaandi — fi gram",
+      loading: "Taaza qeematein hasil ki ja rahi hain…",
       error: "Live prices dastiyab nahin. Neeche verified prices dein.",
       fallbackNote: "Backup qeemtein istemal ho rahi hain. Zinda data dastiyab nahi.",
       lastUpdated: "Aakhri update",
@@ -219,12 +231,14 @@ export const urRm: Translations = {
     },
     
     summary: {
+      hawlMissing: "Zakaat wajib hone ki jaanch ke liye hawl shuru hone ki tareekh darj karein.",
+      provisionalDue: "Ibtidai andaza — hawl ki jaanch nahin hui",
       title: "Aapka Zakaat Ka Khulasa",
       subtitle: "Form bharte waqt real-time mein hisaab kiya jata hai",
       totalAssets: "Kul Maal",
       totalDeductions: "Laagu katootiyan",
       deductionsNotApplied: "Aapke darj qarz minus nahi kiye gaye kyun ke muntakhib madhab aam tor par qarz ki katooti ki ijazat nahi deta.",
-      netWealth: "Saaf Zakaat Wali Daulat",
+      netWealth: "Katotiyon ke baad zakaat ke qabil maal",
       nisaabThreshold: "Nisaab Ki Had",
       hawl: "Hawl ki surat-e-haal",
       hawlIncomplete: "Mukammal qamri saal nahi guzra — abhi zakaat wajib nahi",
@@ -249,7 +263,7 @@ export const urRm: Translations = {
     subheading: "Zakaat ke baare mein sabse aam sawaalat ke jawaabaat — ahliyet se lekar ada karne tak.",
     knowledgeBase: "Ilm Ka Khazana",
     stillHaveQuestion: "Abhi bhi koi sawal hai?",
-    stillHaveQuestionText: "Hamari team aur ulamaa madad ke liye hazir hain. Rabta karein aur hum aapko jawab denge.",
+    stillHaveQuestionText: "Sawal ya islah ke liye developer se rabta karein. Ilmi jaiza abhi baqi hai.",
     contactUs: "Hum Se Rabta Karein",
     
     items: [
@@ -397,6 +411,7 @@ export const urRm: Translations = {
   },
   
   donate: {
+    reviewPending: "Tasdeeq abhi baqi hai",
     eyebrow: "Zakaat Ke Mustahiq Khairat Ke Idare",
     heading: "Apna Zakaat Dein",
     subheading: "Apni zakaat ko qabile aitbaar, saaf khairat ke idaron se jodein jo sabse zyada zarooratmandon tak pohanchte hain.",
@@ -429,7 +444,7 @@ export const urRm: Translations = {
   references: {
     eyebrow: "Ilmi Hawale",
     heading: "Hawale Aur Makhaz",
-    subheading: "Is tool mein har hukm aur hisaab bunyadi Islami makhaz mein bunyadon rakhta hai. Hum mukammal wazahat mein yaqeen rakhte hain.",
+    subheading: "Is mansoobe ke liye jama kiye gaye hawale dekhein. Hisaab ke tareeqon aur hawalon ka ilmi jaiza abhi baqi hai.",
     
     categories: {
       quran: "Qur'an",

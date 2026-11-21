@@ -3,7 +3,7 @@
  * Context for the user's selected school of Fiqh (madhab).
  * Persists to localStorage. Provides the selected madhab globally.
  */
-import { createContext, useContext, useState, type ReactNode } from "react"
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
 import { MADHABS, type Madhab, type MadhabMeta } from "../constants/madhab"
 
 export { MADHABS }
@@ -12,6 +12,7 @@ export type { Madhab, MadhabMeta }
 // ── Context ──────────────────────────────────────────────────────────────────
 
 interface MadhabContextValue {
+  saveFailed: boolean
   madhab: Madhab
   madhabMeta: MadhabMeta
   setMadhab: (madhab: Madhab) => void
@@ -36,20 +37,30 @@ function getInitialMadhab(): Madhab {
 export function MadhabProvider({ children }: { children: ReactNode }) {
   const [madhab, setMadhabState] = useState<Madhab>(getInitialMadhab)
 
+  const [saveFailed, setSaveFailed] = useState(false)
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (event.storageArea !== localStorage || (event.key !== STORAGE_KEY && event.key !== null)) return
+      if (event.newValue === null) setMadhabState("default")
+      else if (MADHABS.some(m => m.code === event.newValue)) setMadhabState(event.newValue as Madhab)
+    }
+    window.addEventListener("storage", changed)
+    return () => window.removeEventListener("storage", changed)
+  }, [])
   const setMadhab = (m: Madhab) => {
+    if (!MADHABS.some(school => school.code === m)) return
     setMadhabState(m)
     try {
       localStorage.setItem(STORAGE_KEY, m)
-    } catch (error) {
-      console.error("Unable to save the madhab preference.", error)
-    }
+      setSaveFailed(false)
+    } catch { setSaveFailed(true) }
   }
 
   const madhabMeta = MADHABS.find((m) => m.code === madhab)
   if (!madhabMeta) throw new Error(`No madhab configuration found for "${madhab}".`)
 
   return (
-    <MadhabContext.Provider value={{ madhab, madhabMeta, setMadhab }}>
+    <MadhabContext.Provider value={{ madhab, madhabMeta, setMadhab, saveFailed }}>
       {children}
     </MadhabContext.Provider>
   )

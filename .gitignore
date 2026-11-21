@@ -28,3 +28,6 @@ dist-ssr
 .vite-cache
 .env.*
 !.env.example
+
+# Private provider cache and local quota ledger (no API keys)
+.price-state/

@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, CheckCircle, Globe, Search } from "lucide-react";
+import { Link } from "react-router-dom"
 import { useT } from "../contexts/i18n";
 import { CHARITIES, type CharityData } from "../constants/charities";
 import { Badge }         from "../components/ui/Badge";
@@ -20,6 +21,7 @@ type Charity = CharityData & {
 };
 
 function CharityCard({ charity, index, donateLabel }: { charity: Charity; index: number; donateLabel: string }) {
+  const t = useT()
   return (
     <RevealCard delay={index * 0.08}>
       <motion.div
@@ -50,7 +52,7 @@ function CharityCard({ charity, index, donateLabel }: { charity: Charity; index:
               {charity.name.charAt(0)}
             </div>
             <Badge variant={charity.accent === "sage" ? "sage" : "blush"}>
-              {charity.badge}
+              {t.donate.reviewPending}
             </Badge>
           </div>
 
@@ -79,7 +81,7 @@ function CharityCard({ charity, index, donateLabel }: { charity: Charity; index:
               href={charity.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Donate to ${charity.name}`}
+              aria-label={`${donateLabel}: ${charity.name}`}
             >
               <Button
                 variant="outline"
@@ -98,16 +100,9 @@ function CharityCard({ charity, index, donateLabel }: { charity: Charity; index:
 
 export function Donate() {
   const t = useT();
-  const [activeCategory, setActiveCategory] = useState<string>(t.donate.categories.all);
+  const [activeCategory, setActiveCategory] = useState<keyof typeof t.donate.categories>("all");
   
-  const categories = [
-    t.donate.categories.all,
-    t.donate.categories.emergencyRelief,
-    t.donate.categories.education,
-    t.donate.categories.foodWater,
-    t.donate.categories.orphans,
-    t.donate.categories.healthcare,
-  ];
+  const categories = ["all", "emergencyRelief", "education", "foodWater", "orphans", "healthcare"] as const;
   
   const charities: Charity[] = CHARITIES.map(charity => ({
     ...charity,
@@ -115,9 +110,9 @@ export function Donate() {
   }));
   
   const filtered =
-    activeCategory === t.donate.categories.all
+    activeCategory === "all"
       ? charities
-      : charities.filter(c => c.category === activeCategory);
+      : charities.filter(c => c.categoryKey === activeCategory);
 
   return (
     <PageLayout>
@@ -155,7 +150,7 @@ export function Donate() {
             <span className="text-xs font-semibold text-charcoal-500 shrink-0 mr-1">{t.donate.filterLabel}</span>
             {categories.map(cat => (
               <motion.button
-                key={cat}
+                key={t.donate.categories[cat]}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setActiveCategory(cat)}
                 className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
@@ -164,7 +159,7 @@ export function Donate() {
                     : "bg-cream-100 text-charcoal-600 hover:bg-cream-200"
                 }`}
               >
-                {cat}
+                {t.donate.categories[cat]}
               </motion.button>
             ))}
           </div>
@@ -224,9 +219,7 @@ export function Donate() {
               <p className="text-sm text-charcoal-500">
                 {t.donate.ctaText}
               </p>
-              <Button variant="outline" size="md">
-                {t.donate.ctaBtn}
-              </Button>
+              <Link to="/contact" className="inline-block rounded-xl border border-sage-600 px-4 py-2 text-sage-700">{t.donate.ctaBtn}</Link>
             </div>
           </RevealCard>
         </Container>

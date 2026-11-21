@@ -3,19 +3,13 @@ import { readFile, realpath } from 'node:fs/promises'
 import { resolve, extname, sep } from 'node:path'
 import { SUPPORTED_CURRENCIES } from '../shared/prices.mjs'
 
-const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpeg':'image/jpeg', '.json':'application/json' }
+const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpeg':'image/jpeg', '.jpg':'image/jpeg', '.json':'application/json' }
 export function createApp({ getQuote, dist = resolve('dist'), now = Date.now }) {
-  const requests = new Map()
-  function limited(ip) {
-    const time = now()
-    for (const [key, value] of requests) if (value.until <= time) requests.delete(key)
-    let record = requests.get(ip)
-    if (!record) {
-      if (requests.size >= 1000) return true
-      record = { count: 0, until: time + 60_000 }
-      requests.set(ip, record)
-    }
-    return ++record.count > 60
+  // Global ingress ceiling; provider quotas are enforced separately by the price service.
+  let windowEnd = 0, requestCount = 0
+  function limited() {
+    if (now() >= windowEnd) { windowEnd = now() + 60_000; requestCount = 0 }
+    return ++requestCount > 600
   }
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -30,7 +24,7 @@ export function createApp({ getQuote, dist = resolve('dist'), now = Date.now }) 
       if (url.pathname === '/api/metal-prices') {
         if (req.method !== 'GET') { res.setHeader('Allow','GET'); return json(405,{error:'Method not allowed.'}) }
         if (req.headers['sec-fetch-site'] === 'cross-site' || (req.headers.origin && req.headers.origin !== `http://${req.headers.host}` && req.headers.origin !== `https://${req.headers.host}`)) return json(403,{error:'Cross-origin request denied.'})
-        if (limited(req.socket.remoteAddress ?? 'unknown')) {res.setHeader('Retry-After','60');return json(429,{error:'Too many requests.'})}
+        if (limited()) {res.setHeader('Retry-After','60');return json(429,{error:'Too many requests.'})}
         const currency = url.searchParams.get('currency')
         if (!SUPPORTED_CURRENCIES.includes(currency) || url.searchParams.size !== 1) return json(400,{error:'Unsupported request.'})
         try { return json(200, await getQuote(currency)) }

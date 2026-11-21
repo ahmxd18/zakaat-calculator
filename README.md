@@ -63,13 +63,21 @@ an equivalent server endpoint. Without an endpoint, manual prices work. HTML is
 revalidated; hashed assets can be cached immutably. Retain previous hashed assets
 briefly during deployments so already-open clients can finish loading routes.
 
-The server caches a valid pair per supported currency, coalesces simultaneous
-requests, times out upstream requests, and backs off after failures. It accepts
-no provider URLs or financial inputs. Per-process limits are 60 API requests per
-socket address per minute, with bounded in-memory counters. Behind a reverse
-proxy, that address may be shared: configure edge rate limiting for real clients.
-Do not trust arbitrary forwarded-IP headers. Multiple server instances need a
-shared cache or provider quota controls at the hosting layer.
+The server uses the [documented GoldAPI.io spot price endpoint](https://www.goldapi.io/api-documentation)
+for both metals, validates per-gram values and timestamps, and coalesces requests
+for the same currency. Each uncached pair reserves two upstream requests, with a
+monthly UTC budget (`PRICE_MONTHLY_REQUEST_LIMIT`, default 150; set 0 to disable
+upstream calls) and spacing between pairs. The global HTTP ceiling is 600 quote
+requests per minute; it does not depend on proxy IP headers.
+
+The request ledger and public quotes are saved to `PRICE_STATE_PATH` by a single
+Node process. Use a private persistent path outside served files if the budget
+must survive restarts. Multiple processes require a shared atomic ledger. The
+local counter does not include requests made elsewhere with the same key. On a
+free host without persistent storage, leave `GOLD_API_KEY` unset or set the cap
+to 0 for a predictable manual-price scholar preview. Do not promise uninterrupted
+live pricing on a limited plan. The user's current confirmed prices are kept
+while editing; once expired, the user must confirm new prices or choose live.
 
 ## Structure
 
@@ -103,7 +111,7 @@ historical prices from another currency.
 
 Inputs are nonnegative and bounded at 1 trillion; computed values above 100
 trillion are rejected. Exact decimal arithmetic determines nisab eligibility;
-display uses two decimals. Metal weights must be **fine-metal grams**, excluding
+display uses decimal half-up at two places. Metal weights must be **fine-metal grams**, excluding
 stones and other material. Foreign cash must already be converted to the selected
 currency. Avoid overlapping cash, investments, receivables, bills and debts.
 
@@ -121,7 +129,7 @@ to external sites; the application does not process payments.
 2. Commit those reviewable units, then open a PR against `main` and require CI.
 3. Validate deployment routing, API configuration, cold/warm quotes, manual fallback,
    storage recovery, all languages and mobile layout in staging.
-4. Complete the rule-review register and approved numerical fixtures before
+4. Complete [the scholarly questions and approval checklist](docs/SCHOLARLY_REVIEW_PENDING.txt) and approved numerical fixtures before
    presenting results as an authoritative obligation.
 5. Merge the combined branch after those gates; archive source branches only after
    verifying the final PR. No branch merge or deletion is performed by these scripts.
