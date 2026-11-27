@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: zakaat-calculator-scholar-review
+    runtime: node
+    plan: free
+    branch: feature/school-specific-calculations-and-enhancements
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.2
+      - key: HOST
+        value: 0.0.0.0
+      - key: GOLD_API_KEY
+        sync: false
+      - key: PRICE_MONTHLY_REQUEST_LIMIT
+        value: "150"
